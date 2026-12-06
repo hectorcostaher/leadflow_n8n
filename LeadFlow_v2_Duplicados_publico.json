@@ -1,0 +1,642 @@
+{
+  "name": "LeadFlow_v2_Duplicados",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Solicita información sobre nuestros servicios",
+        "formDescription": "Deja tus datos y cuéntanos qué tratamiento te interesa. Nos pondremos en contacto contigo. ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre completo",
+              "fieldName": "nombre",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Correo electrónico",
+              "fieldType": "email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Teléfono",
+              "fieldName": "telefono",
+              "placeholder": "Ej: 600434567",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Servicio que te interesa",
+              "fieldType": "dropdown",
+              "fieldName": "servicio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Tratamiento facial"
+                  },
+                  {
+                    "option": "Tratamiento Corporal"
+                  },
+                  {
+                    "option": "Depilación"
+                  },
+                  {
+                    "option": "Consulta"
+                  },
+                  {
+                    "option": "Otro"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "¿Qué necesitas?",
+              "fieldType": "textarea",
+              "fieldName": "mensaje"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "574357db-56d4-489d-ae6a-3d3aee034fe0",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "3c389d15-6e04-4d68-bf0b-9e3b4d27649e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49e97771-b878-4bba-b408-e549fac1950f",
+              "name": "ID",
+              "value": "=LF-{{ $json.submittedAt.slice(0,10).replaceAll('-','') }}-{{ Math.random().toString(36).slice(2,8).toUpperCase()}}",
+              "type": "string"
+            },
+            {
+              "id": "ec38d2e4-7775-4a56-8b5b-9623f6b98c6e",
+              "name": "fecha_entrada",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "04875d68-2fd8-43ae-81b0-26c7500720af",
+              "name": "nombre",
+              "value": "={{ $json.nombre.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "451bd539-9cca-46e3-98f5-9a6c8ef300cb",
+              "name": "email",
+              "value": "={{ $json.email.trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "fc4177bf-9694-48c2-b990-53f32270148a",
+              "name": "telefono",
+              "value": "= {{ $json.telefono.replace(/[\\s\\-\\.\\(\\)]/g, '').replace(/^(\\+34|0034|34)(?=\\d{9}$)/, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "ef18f42b-50b0-4ab0-83b7-501e3c5aba79",
+              "name": "servicio",
+              "value": "={{$json.servicio}}",
+              "type": "string"
+            },
+            {
+              "id": "fe9ab338-fad8-4659-9b8a-d6c48150864f",
+              "name": "mensaje",
+              "value": "={{ $json.mensaje }}",
+              "type": "string"
+            },
+            {
+              "id": "35ee1dd9-e47c-432d-b863-295296ed9df5",
+              "name": "estado",
+              "value": "Nuevo",
+              "type": "string"
+            },
+            {
+              "id": "8dd35593-128e-4bd7-9d0a-765c526f79e8",
+              "name": "origen",
+              "value": "Formulario web",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a887a446-5d87-4e5d-a826-8dfcde9076e2",
+      "name": "Preparar registro",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg",
+          "mode": "list",
+          "cachedResultName": "LeadFlow_Base_Datos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Preparar registro').first().json.ID }}",
+            "fecha_entrada": "={{ $('Preparar registro').first().json.fecha_entrada }}",
+            "nombre": "={{ $('Preparar registro').first().json.nombre }}",
+            "email": "={{ $('Preparar registro').first().json.email }}",
+            "telefono": "={{ $('Preparar registro').first().json.telefono }}",
+            "servicio": "={{ $('Preparar registro').first().json.servicio }}",
+            "mensaje": "={{ $('Preparar registro').first().json.mensaje }}",
+            "estado": "={{ $('Preparar registro').first().json.estado }}",
+            "origen": "={{ $('Preparar registro').first().json.origen }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha_entrada",
+              "displayName": "fecha_entrada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "servicio",
+              "displayName": "servicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mensaje",
+              "displayName": "mensaje",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha_seguimiento",
+              "displayName": "fecha_seguimiento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8a9ad2bf-f551-4de3-91c5-d1442c14619c",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LuU4rJpLRVf5Wj0f",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg",
+          "mode": "list",
+          "cachedResultName": "LeadFlow_Base_Datos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hjYkwLmHiV1HdId7r2C9f0hYogzXOn_E0KIIRHE3Azg/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        192
+      ],
+      "id": "ff59dece-9383-4b63-ba79-fdda4df76e04",
+      "name": "Buscar email",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LuU4rJpLRVf5Wj0f",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b1c5bcdf-d7cc-4db5-9a4a-9d13464ff909",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        464,
+        192
+      ],
+      "id": "40d80005-4061-497b-bde0-bb489d0a6a65",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": "Lead recurrente - LeadFlow",
+        "message": "=<h2>Lead recurrente</h2>\n<p>Esta persona ya estaba en la base de datos y ha vuelto a escribir. Puede indicar mayor interés.</p>\n\n<h3>Registro original</h3>\n<ul>\n<li><strong>ID:</strong> {{ $json.ID || '(sin ID)' }}</li>\n<li><strong>Fecha de entrada:</strong> {{ $json.fecha_entrada || '(sin fecha)' }}</li>\n<li><strong>Estado actual:</strong> {{ $json.estado || '(sin estado)' }}</li>\n<li><strong>Servicio original:</strong> {{ $json.servicio || '(sin servicio)' }}</li>\n<li><strong>Fila en la hoja:</strong> {{ $json.row_number }}</li>\n</ul>\n\n<h3>Lo que ha enviado ahora</h3>\n<ul>\n<li><strong>Nombre:</strong> {{ $('Preparar registro').first().json.nombre }}</li>\n<li><strong>Email:</strong> {{ $('Preparar registro').first().json.email }}</li>\n<li><strong>Teléfono:</strong> {{ $('Preparar registro').first().json.telefono }}</li>\n<li><strong>Servicio:</strong> {{ $('Preparar registro').first().json.servicio }}</li>\n<li><strong>Mensaje:</strong> {{ $('Preparar registro').first().json.mensaje || '(sin mensaje)' }}</li>\n</ul>\n\n<p><em>No se ha creado una fila nueva en la hoja.</em></p>\n<p><em>Sistema automático LeadFlow</em></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "74c71b9e-a1d4-4b61-830d-feb944b93bca",
+      "name": "Aviso lead recurrente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        176
+      ],
+      "webhookId": "d15fe30a-4521-4125-94c0-2984972d90b5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": "Nuevo cliente potencial - LeadFlow",
+        "message": "=<h2>¡Nuevo cliente potencial!</h2>\n<p>Has recibido una nueva solicitud a través del formulario web.</p>\n\n<h3>Datos del contacto</h3>\n<ul>\n<li><strong>ID:</strong> {{ $('Preparar registro').item.json.ID }}</li>\n<li><strong>Nombre:</strong> {{ $('Preparar registro').first().json.nombre }}</li>\n<li><strong>Email:</strong> {{ $('Preparar registro').item.json.email }}</li>\n<li><strong>Teléfono:</strong> {{ $('Preparar registro').item.json.telefono }}</li>\n<li><strong>Servicio:</strong> {{ $('Preparar registro').item.json.servicio }}</li>\n<li><strong>Mensaje:</strong> {{ $('Preparar registro').item.json.mensaje || '(sin mensaje)' }}</li>\n</ul>\n\n<p>El contacto se ha registrado en Google Sheets.</p>\n<p><em>Sistema automático LeadFlow</em></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "fc2fbd0a-ce56-45ee-8a23-c48f1b4a7646",
+      "name": "Aviso nuevo cliente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -256
+      ],
+      "webhookId": "6801e649-f29e-44f0-856f-47cbcf92bb8a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": "Cliente no guardado",
+        "message": "=<h2>Atención: un cliente potencial NO se ha guardado</h2> <p>Un contacto envió el formulario, pero el sistema no pudo registrarlo en la hoja. Contacta con esta persona manualmente.</p> <ul> <li><strong>Nombre:</strong> {{ $('Preparar registro').first().json.nombre }}</li> <li><strong>Email:</strong> {{ $('Preparar registro').first().json.email }}</li> <li><strong>Teléfono:</strong> {{ $('Preparar registro').first().json.telefono }}</li> <li><strong>Servicio:</strong> {{ $('Preparar registro').first().json.servicio }}</li> <li><strong>Mensaje:</strong> {{ $('Preparar registro').first().json.mensaje || '(sin mensaje)' }}</li> </ul>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        48
+      ],
+      "id": "02371f1f-34ae-4c86-abaf-9b88b09686b3",
+      "name": "Alerta clínica",
+      "webhookId": "112ba81a-7d2e-4b07-a431-95b8a189631e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": "[LeadFlow] Error técnico: un lead no se guardó",
+        "message": "=<h2>Error en LeadFlow</h2> <p>Un nodo ha fallado y el lead no se ha registrado en la hoja.</p>  <ul> <li><strong>Workflow:</strong> {{ $workflow.name }}</li> <li><strong>Nodo que falló:</strong> Append row in sheet</li> <li><strong>Fecha y hora:</strong> {{ $now.toFormat('dd/MM/yyyy HH:mm') }}</li> <li><strong>ID de la ejecución:</strong> {{ $execution.id }}</li> <li><strong>ID del lead:</strong> {{ $('Preparar registro').first().json.ID }}</li> <li><strong>Error:</strong> {{ $json.error }}</li> </ul>  <p>Qué hacer: entra en n8n → Executions → busca la ejecución con ese ID y mira el mensaje del nodo en rojo.</p>\n<p><a href=\"https://hecosher.app.n8n.cloud/workflow/{{ $workflow.id }}/executions/{{ $execution.id }}\">Abrir la ejecución {{ $execution.id }}</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "9a0e84dc-cef0-4839-ab34-cc10fd520b93",
+      "name": "Alerta técnica",
+      "webhookId": "965f46a4-d979-4ac7-b3eb-203dbddbbd8f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": " [LeadFlow] Aviso de cliente recurrente no enviado",
+        "message": "=<h2>No se pudo enviar el aviso de un lead recurrente</h2>\n<p>Esta persona ya estaba en la hoja y ha vuelto a escribir. No se ha creado fila nueva, pero conviene contactarla pronto.</p>\n\n<ul>\n<li><strong>Nombre:</strong> {{ $('Preparar registro').first().json.nombre }}</li>\n<li><strong>Teléfono:</strong> {{ $('Preparar registro').first().json.telefono }}</li>\n<li><strong>Email:</strong> {{ $('Preparar registro').first().json.email }}</li>\n<li><strong>Fecha y hora:</strong> {{ $now.toFormat('dd/MM/yyyy HH:mm') }}</li>\n<li><strong>ID de la ejecución:</strong> {{ $execution.id }}</li>\n</ul>\n\n<p><a href=\"https://hecosher.app.n8n.cloud/workflow/{{ $workflow.id }}/executions/{{ $execution.id }}\">Abrir la ejecución</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        192
+      ],
+      "id": "48e6730f-50a1-438c-812a-de5e0620e544",
+      "name": "Alerta recurrente no enviado",
+      "webhookId": "1ff4d79d-6544-4da6-ad06-74018674d902",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "hectorcostavlc04@gmail.com",
+        "subject": " [LeadFlow] Aviso de cliente nuevo no enviado",
+        "message": "=<h2>No se pudo enviar un aviso de LeadFlow</h2> <p>Se ha recibido un contacto, pero el correo de aviso al negocio no se envió. Revisa la hoja de Leads.</p>  <ul> <li><strong>ID del lead:</strong> {{ $('Preparar registro').first().json.ID }}</li> <li><strong>Nombre:</strong> {{ $('Preparar registro').first().json.nombre }}</li> <li><strong>Teléfono:</strong> {{ $('Preparar registro').first().json.telefono }}</li> <li><strong>Workflow:</strong> {{ $workflow.name }}</li> <li><strong>Fecha y hora:</strong> {{ $now.toFormat('dd/MM/yyyy HH:mm') }}</li> <li><strong>ID de la ejecución:</strong> {{ $execution.id }}</li> </ul>  <p><a href=\"https://hecosher.app.n8n.cloud/workflow/{{ $workflow.id }}/executions/{{ $execution.id }}\">Abrir la ejecución</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        -240
+      ],
+      "id": "3e367e94-5a36-4793-a352-8e3f2b4cc92b",
+      "name": "Alerta nuevo no enviado",
+      "webhookId": "f35f7f81-4253-4e35-8b87-8861b67eff9b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZBDWRZESwZCBOUZ5",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Buscar email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aviso nuevo cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alerta clínica",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alerta técnica",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar email": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Aviso lead recurrente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso lead recurrente": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alerta recurrente no enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aviso nuevo cliente": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Alerta nuevo no enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "fcde3e09-794c-4eae-9687-226e040a6ee5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cdce00637f6c9cbe214e68b57fbfd2f5caf1807efbcd619fe48086e3a9aaa359"
+  },
+  "nodeGroups": [],
+  "id": "CS3MUgZlbzu172Bn",
+  "tags": []
+}
