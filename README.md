@@ -5,6 +5,19 @@ Flujo de n8n que recoge las solicitudes del formulario web de una clínica de es
 > Proyecto de portfolio. Probado en producción en diciembre de 2026 con datos ficticios. Es una demostración, no una solución lista para un cliente real (ver [Limitaciones](#limitaciones-conocidas)).
 
 ![Demo de LeadFlow v2: contacto nuevo y contacto recurrente](capturas/LeadFlow_v2_demo.gif)
+## Capturas
+
+**El workflow completo en n8n**
+![Lienzo completo del workflow en n8n](capturas/Lienzo%20completo.png)
+
+**Registro limpio en Google Sheets** (ID, fecha, teléfono normalizado y estado)
+![Listado de leads en Google Sheets](capturas/Listado%20Google%20Sheets.png)
+
+**Aviso al negocio cuando el contacto ya había escrito antes**
+![Aviso de cliente recurrente](capturas/Aviso%20cliente%20recurrente.png)
+
+**Alerta técnica cuando un paso falla** (con enlace a la ejecución)
+![Alerta técnica por correo](capturas/Alerta%20t%C3%A9cnica.png)
 
 ## Qué problema resuelve
 
