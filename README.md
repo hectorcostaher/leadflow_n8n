@@ -86,7 +86,7 @@ Cada cambio se validó con casos concretos. Al final se repitieron todos en prod
 ├── README.md
 ├── LeadFlow_v2_Duplicados_publico.json
 └── capturas/
-    └── LeadFlow_v2_demo.gif
+    └── LeadFlow_v2_demo.gif y capturas del workflow, la hoja, los correos y las alertas.
 ```
 
 ## Aprendizajes clave
